@@ -32,4 +32,9 @@ This plot is not from HalfCheetah-v5, but from a Unity task where OneArm pushes 
 
 From the beginning, `top_quantiles_to_drop` repeatedly hits its maximum of 15, preventing overestimation of early random `q_value` estimates. Later, it repeatedly hits its minimum of 3 to prevent underestimation, while the `q_value` increase. This result shows that training progresses well as `top_quantiles_to_drop` is adjusted at every step.
 
+Moreover, both the fact that `q_value` closely tracks its target, target_quantiles, and that it drops together with the test reward around 180k steps show that the critic is performing well.
+
 ## Conclusion
+After studying SAC, it seemed so complete by combining the best parts of previous methods, so I thought there was no room left for improvement. However, the problems of over- and underestimation bias still remained. Although TQC solved this problem using a quantile-based method, it might also have its own limitations somewhere, and these points show that we should not just rely on widely used algorithms like PPO and SAC, but move beyond them to achieve the best performance.
+
+However, while I agree with the points made above, I also wonder whether continuing to improve these reinforcement learning algorithms is truly meaningful. This is because of reward design, which remains a long-standing problem in reinforcement learning.
