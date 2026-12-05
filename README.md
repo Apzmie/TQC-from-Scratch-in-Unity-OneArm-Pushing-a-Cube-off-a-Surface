@@ -1,9 +1,11 @@
-# Under-Construction
+## Introduction
 Although SAC has become one of the standard algorithms for continuous action control, it suffers from over- and underestimation in the critic's prediction, which slow down learning and limit best performance. For example, even when two critics independently estimate values and take the minimum to mitigate overestimation, selecting the smaller value still results in overestimation if both estimates are overestimated, and still results in underestimation if both are underestimated. So, this approach has limitations in preventing both, and TQC (Truncated Quantile Critics)  was introduced to solve these limitations. Quantile is the value sitting at a position corresponding to each level after sorting numbers from smallest to largest. Instead of predicting a single value, multiple critics predict values corresponding to quantiles, truncating the top few quantiles to mitigate overestimation in the critic loss, and taking the mean of quantile predictions to mitigate both under- and overestimation in the actor loss.
 
 This time, I made an arm and proceeded with the experiments. Since I built it using the same principle as the leg before, almost nothing changed in the Unity code.
 
 TQC — [*Controlling Overestimation Bias with Truncated Mixture of Continuous Distributional Quantile Critics*](https://arxiv.org/pdf/2005.04269)
+
+<img src="images/onearm.png" alt="onearm" width="300">
 
 ## Critic Loss
 The initial numbers before calculating the error are just set randomly for the example.
